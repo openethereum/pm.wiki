@@ -33,21 +33,28 @@ At that point the Consensus Engine is initialized with a Signer as well as with 
 
 This `EngineClient` trait object is the main means of communication with the rest of Parity for the Consensus Engine.
 
-# The Consensus Engine
+## The Consensus Engine
 
 "Engine" is a trait required to be implemented by consensus engines used in parity-ethereum's pluggable consensus system.
 
 Notable members of that trait are:
-* register_client
+* `register_client`
   Called on client service initialization, supplies the consensus engine with an "EngineClient" trait object, usually implemented by the Client.
   The "EngineClient" trait is the main way Engines interact with the Client and Miner to create blocks.
-* set_signer
+* `set_signer`
   Called by the Miner's "set_author" function, which in turn is called by "execute_impl"
-* sealing_state
+* `sealing_state`
   Returns the Engine's current sealing state
-* generate_seal
+* `generate_seal`
   Attempts to seal the block
-* should_miner_prepare_blocks
+* `should_miner_prepare_blocks`
   Whether the miner should prepare blocks for sealing for this engine (HBBFT-specific extension)
-* use_block_author
+* `use_block_author`
   Use the author as signer as well as block author (HBBFT-specific extension)
+
+For the full documentation see ethcore/engine/src/engine.rs
+
+Main responsibilities:
+* Trigger block creation
+* Seal blocks
+* Expose the "Engine" trait
