@@ -89,7 +89,7 @@ For the full implementation see `ethcore/src/client/client.rs`
 Block creation is under full control of the consensus engine implementation. It can trigger the creation and sealing of a new block as it sees fit, just consider that by default the granularity of block time stamps is 1s by default, causing verification failures at sub-second block times.
 
 The actual sequence of events can look very different between consensus protocols. For authority round it works like this:
-
+![Aura Block Generation](https://github.com/dforsten/docs/blob/master/images/aura_block_gen.png)
 
 
 While Honey Badger BFT needs more control over the block creation process, since all validator nodes need to arrive at exactly the same block, containing exactly the same transactions simultaneously.
