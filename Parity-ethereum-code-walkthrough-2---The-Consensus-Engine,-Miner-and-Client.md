@@ -1,0 +1,53 @@
+There are three main actors in Consensus Engine operation and block creation, which are the `Engine`, the `Miner` and the `Client`. Continuing on the the [Parity ethereum code walkthrough 1](https://github.com/OpenEthereum/pm/wiki/Parity-ethereum-code-walkthrough-1) document we explore how these three entities are initialized and how they interact to produce blocks.
+
+The `Run` command's `execute_impl` function creates and configures the Ethereum client service, and all its dependencies, most notably the `Spec` and the `Miner`, where the `Spec` owns an Arc of a Consensus Engine implementation exposing the `Engine` trait.
+
+The relevant excerpts of the `execute_impl` function:
+```
+let spec = cmd.spec.spec(&cmd.dirs.cache)?;
+...
+let miner = Arc::new(Miner::new(
+   cmd.miner_options,
+   cmd.gas_pricer_conf.to_gas_pricer(fetch.clone(), runtime.executor()),
+   &spec,
+   (
+      cmd.miner_extras.local_accounts,
+      account_utils::miner_local_accounts(account_provider.clone()),
+   )
+));
+miner.set_author(miner::Author::External(cmd.miner_extras.author));
+...
+let service = ClientService::start(
+   client_config,
+   &spec,
+   client_db,
+...
+```
+Note that both Miner and Client Service take the spec (including the Consensus Engine implementation) as argument.
+
+Note also that the `set_author` function of the miner is getting called, which in turn calls the Engine's `set_signer` function.
+
+`ClientService::start` creates the Client and calls the Engine's `register_client` function.
+
+At that point the Consensus Engine is initialized with a Signer as well as with an EngineClient trait object exposed by the Client implementation.
+
+This `EngineClient` trait object is the main means of communication with the rest of Parity for the Consensus Engine.
+
+# The Consensus Engine
+
+"Engine" is a trait required to be implemented by consensus engines used in parity-ethereum's pluggable consensus system.
+
+Notable members of that trait are:
+* register_client
+  Called on client service initialization, supplies the consensus engine with an "EngineClient" trait object, usually implemented by the Client.
+  The "EngineClient" trait is the main way Engines interact with the Client and Miner to create blocks.
+* set_signer
+  Called by the Miner's "set_author" function, which in turn is called by "execute_impl"
+* sealing_state
+  Returns the Engine's current sealing state
+* generate_seal
+  Attempts to seal the block
+* should_miner_prepare_blocks
+  Whether the miner should prepare blocks for sealing for this engine (HBBFT-specific extension)
+* use_block_author
+  Use the author as signer as well as block author (HBBFT-specific extension)
