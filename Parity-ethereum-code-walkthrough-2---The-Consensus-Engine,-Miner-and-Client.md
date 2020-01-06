@@ -95,4 +95,4 @@ The actual sequence of events can look very different between consensus protocol
 While Honey Badger BFT needs more control over the block creation process, since all validator nodes need to arrive at exactly the same block, containing exactly the same transactions simultaneously.
 
 Block creation is triggered only when HBBFT consensus has already finished and the transactions to include as well as the block time stamp are final. The function `create_pending_block_at` (HBBFT-specific extension) takes the transactions to include and the time stamp as argument to assure the blocks created by all validators produce identical hashes. All there is left to do is to perform the sealing round to finalize and import the block:
-(insert image)
+![Honey Badger BFT block generation](https://github.com/dforsten/docs/blob/master/images/hbbft_block_gen.png)
