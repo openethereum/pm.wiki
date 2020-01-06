@@ -57,4 +57,29 @@ For the full documentation see ethcore/engine/src/engine.rs
 Main responsibilities:
 * Trigger block creation
 * Seal blocks
-* Expose the "Engine" trait
+* Expose the `Engine` trait
+
+## The Miner
+
+Main responsibilities:
+* Manage the transaction queue and transaction imports
+* Manages the creation of new blocks
+* Expose the `MinerService` trait
+
+For the full implementation see `ethcore/engine/src/engine.rs`
+
+## The Client
+
+Responsibilities:
+* Manage the blockchain database
+* Expose the `EngineClient` trait, among others (for example the `ImportSealedBlock` trait which is used to commit the block to the blockchain as shown in the diagrams below)
+
+Notable members of the `EngineClient` trait are:
+* `broadcast_consensus_message`
+  Sends a consensus message to all connected clients
+* `send_consensus_message`
+  Sends a consensus message to a specific client (HBBFT-specific extension)
+* `create_pending_block_at`
+  Creates a new pending block with a specific collection of transactions and time stamp (HBBFT-specific extension)
+
+For the full implementation see `ethcore/src/client/client.rs`
