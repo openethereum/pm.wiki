@@ -86,7 +86,7 @@ For the full implementation see `ethcore/src/client/client.rs`
 
 # Consensus Engine Block Creation
 
-Block creation is under full control of the consensus engine implementation. It can trigger the creation and sealing of a new block as it sees fit, just consider that by default the granularity of block time stamps is 1s by default, causing verification failures at sub-second block times.
+Block creation is under full control of the consensus engine implementation. It can trigger the creation and sealing of a new block as it sees fit, just consider that by default the granularity of block time stamps is 1s, causing verification failures with sub-second block times.
 
 The actual sequence of events can look very different between consensus protocols. For authority round it works like this:
 ![Aura Block Generation](https://github.com/dforsten/docs/blob/master/images/aura_block_gen.png)
