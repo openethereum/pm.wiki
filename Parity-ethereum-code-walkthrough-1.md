@@ -23,10 +23,12 @@ Function `execute` can optionally start deadlock detection thread, and then exec
 Presumably, we are interested in the `Run` command.
 
 `parity-ethereum/parity/run.rs`
+
 Function `execute` executes either light client or full client depending on the option `cmd.light` (where cmd is the instance of `RunCmd`). We are currently interested in the full client, so the function invoked in this case is `execute_impl`.
 Function `execute_impl` first assembles all configuration parameters and then create client service by invoking `ClientService::start`.
 
 `parity-ethereum/ethcore/service/src/service.rs`
+
 Function `start` in `ClientService` implementation creates a new client via `Client::new`, passing the handle to `blockchain_db`
 
 `parity-ethereum/ethcore/src/client/client.rs`
@@ -56,6 +58,7 @@ This file defines `Factories`, which is tuple of 3 factories:
 3. Account factory
 
 `trie/trie-db/src/lib.rs`
+
 This is where `TrieFactory` is defined. Note that this is a separate repo, and not part of Parity-Ethereum. A factory can create 3 types of tries: Generic, Secure, and Fat.
 Parameter `Layout` defines the parameterisation of more generic trie implementation to specifics of Ethereum. It is in the file `parity-ethereum/util/patricia-trie-ethereum/src/lib.rs`
 
