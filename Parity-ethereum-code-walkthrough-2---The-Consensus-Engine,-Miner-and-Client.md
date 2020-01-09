@@ -1,5 +1,7 @@
 There are three main actors in Consensus Engine operation and block creation, which are the `Engine`, the `Miner` and the `Client`. Continuing on the the [Parity ethereum code walkthrough 1](https://github.com/OpenEthereum/pm/wiki/Parity-ethereum-code-walkthrough-1) document we explore how these three entities are initialized and how they interact to produce blocks.
 
+`parity-ethereum/parity/run.rs`
+
 The `Run` command's `execute_impl` function creates and configures the Ethereum client service, and all its dependencies, most notably the `Spec` and the `Miner`, where the `Spec` owns an Arc of a Consensus Engine implementation exposing the `Engine` trait.
 
 The relevant excerpts of the `execute_impl` function:
@@ -34,6 +36,8 @@ At that point the Consensus Engine is initialized with a Signer as well as with 
 This `EngineClient` trait object is the main means of communication with the rest of Parity for the Consensus Engine.
 
 ## The Consensus Engine
+
+`parity-ethereum/ethcore/engine/src/engine.rs`
 
 "Engine" is a trait required to be implemented by consensus engines used in parity-ethereum's pluggable consensus system.
 
