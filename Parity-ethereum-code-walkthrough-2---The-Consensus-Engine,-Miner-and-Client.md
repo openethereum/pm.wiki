@@ -1,4 +1,4 @@
-There are three main actors in Consensus Engine operation and block creation, which are the `Engine`, the `Miner` and the `Client`. Continuing on the the [Parity ethereum code walkthrough 1](https://github.com/OpenEthereum/pm/wiki/Parity-ethereum-code-walkthrough-1) document we explore how these three entities are initialized and how they interact to produce blocks.
+There are three main actors in Consensus Engine operation and block creation, which are the `Engine`, the `Miner` and the `Client`. Building on the the [Parity ethereum code walkthrough 1](https://github.com/OpenEthereum/pm/wiki/Parity-ethereum-code-walkthrough-1) document we explore how these three entities are initialized and how they interact to produce blocks.
 
 `parity-ethereum/parity/run.rs`
 
