@@ -6,9 +6,11 @@ In the following sections we describe these interactions with the POSDAO contrac
 
 ## Definitions
 
-Current Validator Set: Validators active in the current epoch.
-Candidate Validator Set: Validators available for the next epoch.
-Pending Validator Set: Validators chosen for the next epoch.
+`Current Validator Set`: Validators active in the current epoch.
+
+`Candidate Validator Set`: Validators available for the next epoch.
+
+`Pending Validator Set`: Validators chosen for the next epoch.
 
 ## Initial Chain Spec
 
