@@ -26,6 +26,7 @@ All clients call `BlockReward` and `Randomness` contracts for every block (as sy
 
 TBD: Which functions specifically should be called in these contracts?
 Expected side-effects:
+
 * The calls to `BlockReward` and/or `Randomness` contracts should check if a new pending validator set should be selected.
 
 For all clients, not only current validators, to be able to call the Randomness contract the random number has to be stored with the block (possibly in the block header).
@@ -39,6 +40,7 @@ In Phase 1 the `pendingValidators` call will always return an empty set.
 Triggered by: The calls to the `BlockReward` contract, when the conditions to initiate the transition to a new epoch has been met.
 
 Expected side-effects:
+
 * Pending validators are selected from the candidate validator pool
 * The `pendingValidators` call will return the list of pending validators at this point and through phase 2
 
@@ -46,7 +48,19 @@ Expected side-effects:
 
 Candidate validators detect that they are chosen into the pending validator set and start submitting "Parts" and "Acks" to the KeyGenHistory contract.
 
+Transition 2: Next Epoch Starts
 
+Triggered by: The Parity client when the hbbft engine has enough information to generate the threshold encryption keys.
+
+All Parity clients use system calls to call a function in the `ValidatorSet` contract to make the pending validators the current validators.
+
+TBD: Which functions specifically should be called?
+
+Expected side-effects:
+
+* The current active validators need to be replaced with the `pendingValidators`
+* The `pendingValidators` set must be cleared
+* The `KeyGenHistory` contract data has to be cleared
 
 ## Reference
 
