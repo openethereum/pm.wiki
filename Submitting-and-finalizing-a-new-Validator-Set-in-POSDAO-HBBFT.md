@@ -34,8 +34,6 @@ For all clients, not only current validators, to be able to call the Randomness 
 
 Candidate validators poll if they have become part of the `Pending Validator Set`. They do so by calling the `pendingValidators` function of the `ValidatorSet` contract.
 
-In Phase 1 the `pendingValidators` call will always return an empty set.
-
 ## Transition 1: Start KeyGen
 
 Triggered by: The calls to the `BlockReward` contract, when the conditions to initiate the transition to a new epoch has been met.
