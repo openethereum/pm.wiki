@@ -1,3 +1,6 @@
+![Honey Badger BFT Epoch transitions](https://github.com/dforsten/docs/blob/master/images/HBBFT%20Epochs.png)
+
+
 Setting new validators:
 
 The blockReward contract calls `newValidatorSet()`. 
