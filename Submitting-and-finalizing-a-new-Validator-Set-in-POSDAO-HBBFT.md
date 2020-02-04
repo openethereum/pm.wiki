@@ -45,7 +45,7 @@ Expected side-effects:
 * Pending validators are selected from the candidate validator pool
 * The `pendingValidators` call will return the list of pending validators at this point and through phase 2
 
-# Phase 2: KeyGen
+## Phase 2: KeyGen
 
 Candidate validators detect that they are chosen into the pending validator set and start submitting "Parts" and "Acks" to the KeyGenHistory contract.
 
