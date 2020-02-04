@@ -25,6 +25,7 @@ The `pendingValidators` set returned by the `ValidatorSet` contract is empty in 
 All clients call `BlockReward` and `Randomness` contracts for every block (as system call).
 
 TBD: Which functions specifically should be called in these contracts?
+
 Expected side-effects:
 
 * The calls to `BlockReward` and/or `Randomness` contracts should check if a new pending validator set should be selected.
