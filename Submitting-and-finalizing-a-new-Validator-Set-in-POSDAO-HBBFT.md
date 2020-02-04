@@ -28,8 +28,9 @@ TBD: Which functions specifically should be called in these contracts?
 
 For all clients, not only current validators, to be able to call the Randomness contract the random number has to be stored with the block (possibly in the block header).
 
-Candidate validators poll if they have become part of the pending Validator Set. (Which functions should they call?)
-In Phase 1 the "pendingValidators" call will always return an empty set.
+Candidate validators poll if they have become part of the `Pending Validator Set`. They do so by calling the `pendingValidators` function of the `ValidatorSet` contract.
+
+In Phase 1 the `pendingValidators` call will always return an empty set.
 
 ## Reference
 
