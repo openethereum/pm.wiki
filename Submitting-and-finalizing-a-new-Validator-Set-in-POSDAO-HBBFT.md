@@ -62,6 +62,7 @@ Expected side-effects:
 * The current active validators need to be replaced with the `pendingValidators`
 * The `pendingValidators` set must be cleared
 * The `KeyGenHistory` contract data has to be cleared
+* The epoch counters should be incremented
 
 ## Reference
 
