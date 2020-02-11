@@ -24,7 +24,7 @@ The `pendingValidators` set returned by the `ValidatorSet` contract is empty in 
 
 All clients call `BlockReward` and `Randomness` contracts for every block (as system call).
 
-TBD: Which functions specifically should be called in these contracts?
+**TBD**: Which functions specifically should be called in these contracts?
 
 Expected side-effects:
 
@@ -32,7 +32,7 @@ Expected side-effects:
 
 For all clients, not only current validators, to be able to call the Randomness contract the random number has to be stored with the block (possibly in the block header).
 
-Candidate validators poll if they have become part of the `Pending Validator Set`. They do so by calling the `pendingValidators` function of the `ValidatorSet` contract.
+Candidate validators poll if they have become part of the `Pending Validator Set`. They do so by checking the `isValidator` mapping of the `ValidatorSet` contract.
 
 ## Transition 1: Start KeyGen
 
@@ -53,7 +53,8 @@ Triggered by: The Parity client when the hbbft engine has enough information to 
 
 All Parity clients use system calls to call a function in the `ValidatorSet` contract to make the pending validators the current validators.
 
-TBD: Which functions specifically should be called?
+**TBD**: Which functions specifically should be called?
+finalizeChange() should be called
 
 Expected side-effects:
 
