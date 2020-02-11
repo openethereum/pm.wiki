@@ -70,9 +70,7 @@ Setting new validators:
 The blockReward contract calls `newValidatorSet()`. 
 
 Side effects:
- - `stakingEpoch` increases
- - `stakingEpochStartBlock` is set to `currentBlock` + 1
- - `validatorSetApplyBlock` is set to 0 
+
 
 (`emitInitiateChangeCallable()` should return True)
 
