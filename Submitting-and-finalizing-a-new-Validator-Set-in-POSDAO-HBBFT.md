@@ -1,4 +1,4 @@
-![Honey Badger BFT Epoch transitions](https://github.com/dforsten/docs/blob/master/images/HBBFT%20Epochs.png)
+![Honey Badger BFT Epoch transitions](https://github.com/dforsten/docs/blob/master/images/hbbft_epochs.png)
 
 Since Honey Badger BFT requires a key generation before switching to the new validator set there are two phases to every epoch, and the corresponding transitions.
 
